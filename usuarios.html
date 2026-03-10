@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Usuarios | Red Phone Services</title>
+<link rel="stylesheet" href="styles-rps.css" />
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+
+<div class="topbar">
+
+<div class="brand">
+<div class="logo">R</div>
+
+<div class="titles">
+<h1>Portal interno · Usuarios</h1>
+<div class="sub">Red Phone Services · Gestión de usuarios y permisos</div>
+</div>
+</div>
+
+<div class="actions">
+
+<a class="btn primary" href="dashboard.html">Dashboard</a>
+
+<a class="btn" href="index.html">Inicio</a>
+
+<a class="btn" href="index.html">Fundas</a>
+
+<a class="btn primary" href="usuarios.html">Usuarios</a>
+
+<a class="btn" href="departamentos.html">Departamentos</a>
+
+<a class="btn" href="equipos internos.html">Equipos</a>
+
+<span class="pill" id="sessPill">Sesión: —</span>
+
+<button class="btn" id="btnLogin">Iniciar sesión</button>
+
+<button class="btn primary" id="btnAdmin">Modo admin</button>
+
+</div>
+
+</div>
+</div>
+</header>
+
+<div class="notice">
+🔒 Web interna privada. Acceso monitorizado (IP/equipo/actividad). Uso no autorizado puede derivar en acciones legales (LGPOD).
+</div>
+
+<main class="wrap">
+
+<div class="grid2">
+
+<div class="card">
+
+<div class="hd">
+
+<div class="row">
+<span class="pill">👤 Alta / edición de usuario</span>
+<span class="pill" id="adminPill">Admin: OFF</span>
+</div>
+
+<div class="row">
+<button class="btn" id="btnClearForm">Limpiar</button>
+<button class="btn primary" id="btnSaveUser">Guardar usuario</button>
+</div>
+
+</div>
+
+<div class="bd">
+
+<div class="grid2">
+
+<div class="field">
+<label>Nombre</label>
+<input id="firstName" maxlength="40" placeholder="Ej: César" />
+</div>
+
+<div class="field">
+<label>Apellidos</label>
+<input id="lastName" maxlength="70" placeholder="Ej: Lara" />
+</div>
+
+</div>
+
+<div style="height:10px"></div>
+
+<div class="grid2">
+
+<div class="field">
+<label>Perfil</label>
+<select id="profile"></select>
+</div>
+
+<div class="field">
+
+<label>Departamento principal</label>
+
+<select id="department">
+
+<option value="Tienda">Tienda</option>
+<option value="Administración">Administración</option>
+<option value="Gerencia">Gerencia</option>
+<option value="Responsables">Responsables</option>
+<option value="Dpto Becarios">Dpto Becarios</option>
+<option value="DAM – DAW">DAM – DAW</option>
+<option value="SMR - ASIR">SMR - ASIR</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div style="height:10px"></div>
+
+<div class="grid2">
+
+<div class="field">
+<label>Responsable / Jefe asociado</label>
+<input id="managerName" maxlength="80" />
+</div>
+
+<div class="field">
+<label>Estado</label>
+
+<select id="status">
+
+<option value="activo">Activo</option>
+<option value="bloqueado">Bloqueado</option>
+<option value="baja">Baja</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div style="height:10px"></div>
+
+<div class="grid2">
+
+<div class="field">
+<label>Ascensos / Premios</label>
+<input id="rewards" maxlength="120" />
+</div>
+
+<div class="field">
+<label>Cursos</label>
+<input id="courses" maxlength="140" />
+</div>
+
+</div>
+
+<div style="height:10px"></div>
+
+<div class="field">
+
+<label>IPs bloqueadas</label>
+
+<input id="blockedIps" maxlength="200" />
+
+<div class="small muted">
+En web estática no se puede bloquear IP real, pero queda registrado.
+</div>
+
+</div>
+
+<input type="hidden" id="editingId">
+
+<div style="height:10px"></div>
+
+<div class="row">
+
+<button class="btn" id="btnNotify">
+Notificar alta por email
+</button>
+
+<span class="pill">
+Notificación: mailto
+</span>
+
+</div>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="hd">
+
+<div class="row">
+
+<span class="pill">📋 Lista de usuarios</span>
+
+<span class="pill" id="countPill">0</span>
+
+</div>
+
+<div class="row">
+
+<input id="q" placeholder="Buscar usuario..." style="max-width:320px">
+
+</div>
+
+</div>
+
+<div class="bd">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Nombre</th>
+<th>Perfil</th>
+<th>Departamento</th>
+<th>Estado</th>
+<th style="width:240px">Acciones</th>
+</tr>
+
+</thead>
+
+<tbody id="usersTbody"></tbody>
+
+</table>
+
+</div>
+
+<div style="height:12px"></div>
+
+<div class="card" style="box-shadow:none">
+
+<div class="hd">
+
+<span class="pill">🧾 Control Loggin Usuarios</span>
+
+<button class="btn" id="btnViewLogs">
+Ver logs
+</button>
+
+</div>
+
+<div class="bd" id="logsMini">
+
+—
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</main>
+
+<div class="modalBack" id="modalBack">
+
+<div class="modal">
+
+<div class="mhd">
+
+<b id="modalTitle">Modal</b>
+
+<button class="btn" id="modalClose">Cerrar</button>
+
+</div>
+
+<div class="mbd" id="modalBody"></div>
+
+</div>
+
+</div>
+
+<script src="app-rps.js"></script>
+
+<!-- TODO: tu script original permanece igual -->
+
+</body>
+</html>

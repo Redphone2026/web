@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Departamentos | Red Phone Services</title>
+<link rel="stylesheet" href="styles-rps.css" />
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<div class="topbar">
+
+<div class="brand">
+<div class="logo">R</div>
+<div class="titles">
+<h1>Portal interno · Departamentos</h1>
+<div class="sub">Acceso por perfil · Cajones horizontales sin scroll horizontal</div>
+</div>
+</div>
+
+<!-- MENÚ ACTUALIZADO -->
+<div class="actions">
+
+<a class="btn primary" href="dashboard.html">Dashboard</a>
+
+<a class="btn" href="index.html">Inicio</a>
+
+<a class="btn" href="index.html">Fundas</a>
+
+<a class="btn" href="usuarios.html">Usuarios</a>
+
+<a class="btn" href="equipos internos.html">Equipos</a>
+
+<span class="pill" id="sessPill">Sesión: —</span>
+
+<button class="btn" id="btnLogin">Iniciar sesión</button>
+
+<button class="btn primary" id="btnDeptAdmin">Gestionar departamentos</button>
+
+</div>
+
+</div>
+</div>
+</header>
+
+<div class="notice">
+🔒 Web interna privada. Acceso monitorizado (IP/equipo/actividad). Uso no autorizado puede derivar en acciones legales (LGPOD).
+</div>
+
+<main class="wrap">
+
+<div class="card">
+
+<div class="hd">
+<div class="row">
+<span class="pill">🏢 Departamentos disponibles</span>
+<span class="pill" id="accessPill">Acceso: —</span>
+</div>
+
+<div class="row">
+<button class="btn" id="btnReload">Actualizar</button>
+</div>
+</div>
+
+<div class="bd">
+
+<div class="deptGrid" id="deptGrid"></div>
+
+<div id="empty" class="pill" style="display:none; margin-top:12px">
+No hay departamentos accesibles con tu perfil.
+</div>
+
+</div>
+
+</div>
+
+<div style="height:14px"></div>
+
+<div class="card">
+
+<div class="hd">
+<span class="pill">🧾 Info</span>
+</div>
+
+<div class="bd muted small">
+La creación/modificación/borrado de departamentos está restringida a <b>Gerencia</b> y <b>Responsable Web</b>.
+La visibilidad se decide por “perfiles permitidos” en cada departamento.
+</div>
+
+</div>
+
+</main>
+
+<div class="modalBack" id="modalBack">
+<div class="modal">
+
+<div class="mhd">
+<b id="modalTitle">Modal</b>
+<button class="btn" id="modalClose">Cerrar</button>
+</div>
+
+<div class="mbd" id="modalBody"></div>
+
+</div>
+</div>
+
+<script src="app-rps.js"></script>
+
+<script>
+
+const $ = (id)=>document.getElementById(id)
+
+function openModal(title, html){
+
+$("modalTitle").textContent = title
+$("modalBody").innerHTML = html
+$("modalBack").style.display = "flex"
+
+}
+
+function closeModal(){
+
+$("modalBack").style.display = "none"
+
+}
+
+$("modalClose").addEventListener("click", closeModal)
+
+$("modalBack").addEventListener("click",(e)=>{
+if(e.target.id==="modalBack") closeModal()
+})
+
+function renderSession(){
+
+const s = getSession()
+
+$("sessPill").textContent = s?.profile ? `Sesión: ${s.profile}` : "Sesión: —"
+
+$("accessPill").textContent = s?.profile ? `Perfil: ${s.profile}` : "Perfil: —"
+
+}
+
+function renderDepts(){
+
+const s = getSession()
+
+const profile = s.profile || ""
+
+const list = profile ? deptsForProfile(profile) : []
+
+const grid = $("deptGrid")
+
+grid.innerHTML = ""
+
+$("empty").style.display = list.length ? "none" : "inline-flex"
+
+list.sort((a,b)=> (a.order||0)-(b.order||0))
+
+for(const d of list){
+
+const div = document.createElement("div")
+
+div.className = "deptCard"
+
+div.innerHTML = `
+
+<div class="deptLeft">
+
+<div class="deptIcon">${esc(d.icon||"📁")}</div>
+
+<div style="min-width:0">
+
+<div class="deptName">${esc(d.name)}</div>
+
+<div class="deptMeta">Acceso: ${esc((d.allowedProfiles||[]).join(", ") || "—")}</div>
+
+</div>
+
+</div>
+
+<div class="pill">Entrar</div>
+
+`
+
+div.addEventListener("click", ()=>{
+
+alert(`Accediendo a: ${d.name}`)
+
+})
+
+grid.appendChild(div)
+
+}
+
+}
+
+$("btnLogin").addEventListener("click",()=>{
+
+const users = getUsers()
+
+if(!users.length){
+
+alert("No hay usuarios. Crea uno en Usuarios.")
+
+return
+
+}
+
+const options = users.map(u=>`<option value="${esc(u.id)}">${esc(u.firstName)} ${esc(u.lastName)} · ${esc(u.profile)}</option>`).join("")
+
+openModal("Iniciar sesión",`
+
+<div class="field">
+
+<label>Selecciona usuario</label>
+
+<select id="selUser">${options}</select>
+
+</div>
+
+<div style="height:10px"></div>
+
+<button class="btn primary" id="doLogin">Entrar</button>
+
+`)
+
+document.getElementById("doLogin").addEventListener("click",async()=>{
+
+const id = document.getElementById("selUser").value
+
+const u = users.find(x=>x.id===id)
+
+if(!u) return
+
+setSession({ userId: u.id, profile: u.profile })
+
+renderSession()
+
+renderDepts()
+
+closeModal()
+
+})
+
+})
+
+$("btnReload").addEventListener("click",()=>{
+
+renderSession()
+
+renderDepts()
+
+})
+
+(function init(){
+
+renderSession()
+
+renderDepts()
+
+})()
+
+</script>
+
+</body>
+</html>

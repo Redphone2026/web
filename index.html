@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="referrer" content="no-referrer" />
+<title>Fundas en liquidación | Red Phone Services</title>
+
+<style>
+:root{
+--bg:#ffffff;
+--panel:#f7f7f9;
+--panel2:#ffffff;
+--text:#111216;
+--muted:#5b6270;
+--line:#e7e8ee;
+--brand:#e30613;
+--brand2:#ff3b3b;
+
+--ok:#11b981;
+--warn:#f59e0b;
+--bad:#ef4444;
+
+--radius:18px;
+--shadow:0 10px 28px rgba(15,17,21,.08);
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+color:var(--text);
+background:
+radial-gradient(900px 500px at 10% 0%, rgba(227,6,19,.08), transparent 50%),
+radial-gradient(700px 450px at 90% 10%, rgba(227,6,19,.06), transparent 55%),
+linear-gradient(180deg, #fff, #fff);
+min-height:100vh;
+}
+
+header{
+position:sticky; top:0; z-index:10;
+background: rgba(255,255,255,.86);
+backdrop-filter: blur(10px);
+border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1200px; margin:0 auto; padding:16px;}
+.topbar{
+display:flex; gap:14px; align-items:center; justify-content:space-between;
+flex-wrap:wrap;
+}
+.brand{
+display:flex; gap:12px; align-items:center;
+}
+.logo{
+width:44px; height:44px; border-radius:14px;
+background: linear-gradient(135deg, var(--brand), var(--brand2));
+display:grid; place-items:center;
+color:#fff;
+font-weight:900;
+box-shadow: var(--shadow);
+}
+.titles h1{margin:0; font-size:18px; letter-spacing:.2px;}
+.titles .sub{margin-top:2px; font-size:12px; color:var(--muted);}
+
+.actions{
+display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+
+.btn{
+border:1px solid var(--line);
+background: #fff;
+padding:10px 12px;
+border-radius:14px;
+cursor:pointer;
+font-weight:800;
+color:var(--text);
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+}
+.btn:hover{filter:brightness(.98)}
+.btn.primary{
+background: linear-gradient(135deg, var(--brand), var(--brand2));
+color:#fff;
+border-color: rgba(227,6,19,.25);
+}
+.btn.ghost{ background: transparent; }
+
+.pill{
+border:1px solid var(--line);
+background: var(--panel2);
+padding:8px 10px;
+border-radius:999px;
+font-size:12px;
+color:var(--muted);
+display:inline-flex; align-items:center; gap:8px;
+}
+
+input, select, textarea{
+border:1px solid var(--line);
+background:#fff;
+padding:12px 12px;
+border-radius:14px;
+outline:none;
+font: inherit;
+color: var(--text);
+width:100%;
+}
+input:focus, select:focus, textarea:focus{
+border-color: rgba(227,6,19,.5);
+box-shadow: 0 0 0 3px rgba(227,6,19,.12);
+}
+
+.searchBox{
+display:grid;
+grid-template-columns: 1.2fr .8fr auto;
+gap:10px;
+align-items:end;
+}
+@media(max-width:900px){
+.searchBox{grid-template-columns:1fr}
+}
+
+.field label{
+display:block;
+font-weight:900;
+font-size:12px;
+margin:0 0 6px;
+color:#111;
+letter-spacing:.3px;
+text-transform:uppercase;
+}
+.field .hint{
+margin-top:6px;
+font-size:12px;
+color:var(--muted);
+line-height:1.35;
+}
+
+.bigLabel{
+display:inline-flex; gap:8px; align-items:center;
+background: rgba(227,6,19,.07);
+border:1px solid rgba(227,6,19,.18);
+color:#7f0b12;
+padding:8px 10px;
+border-radius: 999px;
+font-size:12px;
+font-weight:900;
+}
+
+.grid{
+display:grid;
+grid-template-columns: 1.35fr .65fr;
+gap:14px;
+margin-top:14px;
+align-items:start;
+}
+@media(max-width:980px){
+.grid{grid-template-columns:1fr}
+}
+
+.card{
+background: var(--panel2);
+border:1px solid var(--line);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+overflow:hidden;
+}
+.card .hd{
+padding:14px;
+border-bottom:1px solid var(--line);
+background: linear-gradient(180deg, #fff, var(--panel));
+display:flex; gap:10px; align-items:center; justify-content:space-between;
+flex-wrap:wrap;
+}
+.card .bd{padding:14px;}
+.muted{color:var(--muted)}
+
+.brandRow{
+display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+margin-top:12px;
+}
+.brandChip{
+border:1px solid var(--line);
+background:#fff;
+border-radius: 999px;
+padding:8px 10px;
+display:inline-flex; gap:10px; align-items:center;
+cursor:pointer;
+font-weight:900;
+color:#111;
+user-select:none;
+}
+.brandChip.active{
+border-color: rgba(227,6,19,.35);
+background: rgba(227,6,19,.06);
+}
+.bIcon{
+width:44px; height:26px;
+border-radius:10px;
+background: #fff;
+border:1px solid var(--line);
+display:grid; place-items:center;
+overflow:hidden;
+}
+.bIcon img{
+width:100%;
+height:100%;
+object-fit:contain;
+padding:4px 6px;
+}
+
+table{width:100%; border-collapse:collapse; font-size:13px;}
+th, td{padding:10px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+th{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.35px;}
+
+.stock{
+display:inline-flex; align-items:center; gap:8px;
+font-weight:900;
+white-space:nowrap;
+}
+.dot{width:10px; height:10px; border-radius:999px; background: var(--ok); box-shadow: 0 0 0 4px rgba(17,185,129,.14);}
+.dot.low{background:var(--warn); box-shadow: 0 0 0 4px rgba(245,158,11,.14);}
+.dot.bad{background:var(--bad); box-shadow: 0 0 0 4px rgba(239,68,68,.14);}
+
+.empty{
+padding:12px;
+border:1px dashed rgba(17,18,22,.20);
+border-radius:16px;
+background: rgba(17,18,22,.03);
+color:var(--muted);
+font-size:13px;
+}
+
+.notif{
+display:flex; gap:10px; flex-direction:column;
+}
+.note{
+border:1px solid var(--line);
+background:#fff;
+border-radius:16px;
+padding:12px;
+display:flex; gap:10px; align-items:flex-start;
+}
+.tag{
+font-size:11px;
+font-weight:900;
+padding:6px 10px;
+border-radius:999px;
+border:1px solid var(--line);
+background: #fff;
+white-space:nowrap;
+}
+.tag.warn{border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.08); color:#7a4a00;}
+.tag.bad{border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.08); color:#7f1d1d;}
+
+/* para el formulario de encargo (misma distribución, pero ordenado) */
+.twoCols{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:10px;
+}
+@media(max-width:980px){
+.twoCols{grid-template-columns:1fr}
+}
+
+.wa{
+position:fixed;
+right:16px;
+bottom:16px;
+z-index:20;
+background: #25D366;
+color:#fff;
+border-radius: 999px;
+padding:12px 14px;
+display:flex; gap:10px; align-items:center;
+text-decoration:none;
+font-weight:900;
+box-shadow: 0 14px 34px rgba(0,0,0,.18);
+}
+.wa:hover{filter:brightness(.98)}
+.wa svg{width:18px; height:18px; fill:#fff}
+
+footer{
+margin-top:18px;
+border-top:1px solid var(--line);
+background: #fff;
+}
+.footGrid{
+display:grid;
+grid-template-columns: 1.2fr .8fr;
+gap:14px;
+padding:18px 16px;
+}
+@media(max-width:980px){ .footGrid{grid-template-columns:1fr} }
+.footLinks a{
+color: var(--muted);
+text-decoration:none;
+border-bottom:1px dashed rgba(91,98,112,.35);
+margin-right:10px;
+display:inline-block;
+margin-top:6px;
+}
+.footLinks a:hover{color:#111}
+.contactLine{margin-top:8px; color:var(--muted); font-size:13px; line-height:1.5;}
+.miniTitle{font-weight:900; font-size:12px; text-transform:uppercase; letter-spacing:.35px; margin:0 0 8px;}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap">
+<div class="topbar">
+<div class="brand">
+<div class="logo">R</div>
+<div class="titles">
+<h1>Fundas en liquidación</h1>
+<div class="sub">Red Phone Services · encuentra tu funda por <b>modelo</b>, <b>marca</b> y <b>color</b></div>
+</div>
+</div>
+
+<div class="actions">
+    <a class="btn primary" href="dashboard.html">Dashboard</a>
+    <a class="btn" href="index.html">Inicio</a>
+    <a class="btn primary" href="index.html">Fundas</a>
+    <a class="btn" href="usuarios.html">Usuarios</a>
+    <a class="btn" href="departamentos.html">Departamentos</a>
+    <a class="btn" href="equipos internos.html">Equipos</a>
+    <span class="pill" id="kpis">—</span>
+    <button class="btn" id="btnAdmin">Acceso empleados</button>
+</div>
+</div>
+</div>
+
+<div class="brandRow" id="brandRow"></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="card">
+<div class="hd">
+<div class="row">
+<span class="bigLabel">🔎 BUSCA TU FUNDA AQUÍ</span>
+<span class="pill">Si no la ves, pide una <b>funda bajo encargo</b> abajo</span>
+</div>
+</div>
+<div class="bd">
+<div class="searchBox">
+<div class="field">
+<label for="q">Buscar por modelo</label>
+<input id="q" type="text" placeholder="Ej: iPhone 11, A12, Redmi 9A, P40 Lite..." />
+<div class="hint">Escribe el modelo y pulsa <b>Buscar</b>. También puedes filtrar por marca o color.</div>
+</div>
+
+<div class="field">
+<label for="colorFilter">Filtrar por color</label>
+<select id="colorFilter">
+<option value="">Todos los colores</option>
+</select>
+<div class="hint">El color se detecta desde el stock (colores disponibles).</div>
+</div>
+
+<div class="field">
+<label>&nbsp;</label>
+<button class="btn primary" id="btnSearch">Buscar</button>
+<div class="hint"><button class="btn ghost" id="btnClear" type="button">Limpiar filtros</button></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="hd">
+<div class="row">
+<span class="pill">📦 Stock disponible</span>
+<label class="pill"><input id="onlyStock" type="checkbox" checked /> Solo con stock</label>
+</div>
+<div class="row">
+<span class="pill" id="activeBrandPill">Marca: Todas</span>
+</div>
+</div>
+
+<div class="bd">
+<div style="overflow:auto; border-radius:16px; border:1px solid var(--line);">
+<table>
+<thead>
+<tr>
+<th>Marca</th>
+<th>Modelo</th>
+<th>Colores disponibles</th>
+<th>Unidades</th>
+<th>Foto</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div id="empty" class="empty" style="display:none; margin-top:12px;">
+No hay resultados con esos filtros.
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="hd">
+<div class="row">
+<span class="pill">🔔 Notificaciones</span>
+</div>
+<div class="row">
+<button class="btn" id="btnRefresh">Actualizar</button>
+</div>
+</div>
+<div class="bd">
+<div class="notif" id="notifList"></div>
+
+<div style="height:12px"></div>
+
+<div class="card" style="box-shadow:none">
+<div class="hd">
+<span class="pill">📝 Solicitud de funda bajo encargo</span>
+</div>
+<div class="bd">
+
+<div class="twoCols">
+<div class="field">
+<label for="reqNombre">Nombre</label>
+<input id="reqNombre" placeholder="Ej: César" />
+</div>
+<div class="field">
+<label for="reqApellidos">Apellidos</label>
+<input id="reqApellidos" placeholder="Ej: Lara" />
+</div>
+</div>
+
+<div style="height:10px"></div>
+
+<div class="field">
+<label for="reqTelefono">Teléfono</label>
+<input id="reqTelefono" placeholder="Ej: 600 000 000" />
+<div class="hint">Si el cliente no quiere dejar teléfono, puedes dejarlo vacío.</div>
+</div>
+
+<div style="height:10px"></div>
+
+<div class="field">
+<label for="reqModel">Modelo</label>
+<input id="reqModel" placeholder="Ej: Samsung A34, iPhone 13 Pro..." />
+</div>
+
+<div style="height:10px"></div>
+
+<div class="field">
+<label for="reqMsg">Detalles</label>
+<textarea id="reqMsg" rows="4" placeholder="Color, tipo (silicona/trasparente/libro), urgencia, etc."></textarea>
+</div>
+
+<div style="height:10px"></div>
+<button class="btn primary" id="btnReqSend">Enviar solicitud</button>
+
+<div class="hint muted" style="margin-top:8px">
+Se abrirá WhatsApp con el mensaje preparado.
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="footGrid">
+<div>
+<p class="miniTitle">Red Phone Services</p>
+<div class="contactLine">
+<b>Tel:</b> 622 711 605 · <b>Email:</b> cesar@redphoneservices.es<br/>
+Atención en tienda y servicios técnicos.
+</div>
+<div class="footLinks">
+<a href="https://redphoneservices.es/" target="_blank" rel="noopener">Web</a>
+<a href="https://contacto.redphoneservices.es/" target="_blank" rel="noopener">Contacto</a>
+<a href="https://moviles.redphoneservices.es/" target="_blank" rel="noopener">Reparación móviles</a>
+</div>
+</div>
+
+<div>
+<p class="miniTitle">Links rápidos</p>
+<div class="footLinks">
+<a href="https://api.whatsapp.com/send/?phone=34622711605" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://www.facebook.com/tecnicos.movileslasagra" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.instagram.com/reparaciones_moviles_sesena/" target="_blank" rel="noopener">Instagram</a>
+<a href="https://especializada-iphone.redphoneservices.es/" target="_blank" rel="noopener">Servicio iPhone</a>
+</div>
+<div class="contactLine">
+© <span id="year"></span> Red Phone Services. Todos los derechos reservados.
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send/?phone=34622711605&text=Hola%20Red%20Phone%20Services%2C%20quiero%20una%20funda%20en%20liquidaci%C3%B3n." target="_blank" rel="noopener">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.22c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.19.28-.71.9-.87 1.08-.16.19-.32.21-.6.07-.28-.14-1.17-.43-2.22-1.38-.82-.73-1.37-1.63-1.53-1.9-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.06-.22-.52-.45-.45-.62-.46h-.53c-.19 0-.49.07-.74.35-.25.28-.97.95-.97 2.31s.99 2.67 1.13 2.86c.14.19 1.95 2.98 4.72 4.18.66.28 1.17.45 1.57.58.66.21 1.27.18 1.75.11.53-.08 1.64-.67 1.87-1.31.23-.64.23-1.19.16-1.31-.07-.12-.25-.19-.53-.33zM16.04 4C9.4 4 4 9.4 4 16.04c0 2.08.53 4.04 1.46 5.75L4 28l6.41-1.68a12 12 0 0 0 5.63 1.4h.01C22.68 27.72 28 22.32 28 15.68 28 9.04 22.68 4 16.04 4zm0 21.56h-.01c-1.8 0-3.47-.48-4.9-1.3l-.35-.2-3.8 1 1.01-3.7-.23-.38a9.5 9.5 0 0 1-1.46-5.02c0-5.25 4.28-9.53 9.54-9.53 5.26 0 9.54 4.28 9.54 9.53 0 5.26-4.28 9.6-9.54 9.6z"/></svg>
+WhatsApp
+</a>
+
+<script>
+const BRAND_LOGOS = {
+"HUAWEI": "https://commons.wikimedia.org/wiki/Special:FilePath/Huawei%20wordmark.svg",
+"SAMSUNG": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung%20Global%20Logo%20Lettermark.svg",
+"XIAOMI": "https://commons.wikimedia.org/wiki/Special:FilePath/Xiaomi%20logo%20(2021-).svg",
+"REDMI": "https://commons.wikimedia.org/wiki/Special:FilePath/Xiaomi%20Redmi%20Logo.svg",
+"IPHONE": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple%20Logo.svg",
+"APPLE": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple%20Logo.svg",
+"VIVO": "https://commons.wikimedia.org/wiki/Special:FilePath/Vivo%20Logo.svg",
+"REALME": "https://commons.wikimedia.org/wiki/Special:FilePath/Realme%20logo.svg",
+"ZTE": "https://commons.wikimedia.org/wiki/Special:FilePath/ZTE%20logo.svg"
+};
+
+const EMBEDDED_STOCK = [
+{"marca":"HUAWEI","modelo":"P20 LITE","colores":["ROSA","AMALILLO","NEGRO"],"unidades":17,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART/2020/2021","colores":["AMARILLO","CELESTE","ROSA"],"unidades":17,"foto":""},
+{"marca":"HUAWEI","modelo":"P40 LITE","colores":["NEGRO","AMARILLO","AZUL","ROSA","CELESTE"],"unidades":41,"foto":""},
+{"marca":"HUAWEI","modelo":"P 20 SMART/Y7A","colores":["NEGRO","TRANSPARENTE"],"unidades":30,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART 2020","colores":["CELESTE","VERDE","AMARILLO"],"unidades":20,"foto":""},
+{"marca":"HUAWEI","modelo":"P30/2020","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":20,"foto":""},
+{"marca":"HUAWEI","modelo":"Y6/2019","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":49,"foto":""},
+{"marca":"HUAWEI","modelo":"Y6/2018","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":20,"foto":""},
+{"marca":"HUAWEI","modelo":"Y7/2019","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":23,"foto":""},
+{"marca":"HUAWEI","modelo":"Y7/2018","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":14,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART 2019","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":13,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART 2018","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":19,"foto":""},
+{"marca":"HUAWEI","modelo":"MATE 20 LITE","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":33,"foto":""},
+{"marca":"HUAWEI","modelo":"P8 LITE/2017","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":7,"foto":""},
+{"marca":"HUAWEI","modelo":"P9 LITE","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":21,"foto":""},
+{"marca":"HUAWEI","modelo":"P10 LITE","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":14,"foto":""},
+{"marca":"HUAWEI","modelo":"P30 LITE","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":39,"foto":""},
+{"marca":"HUAWEI","modelo":"P30 LITE NEW EDITION","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":20,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART Z","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":15,"foto":""},
+{"marca":"HUAWEI","modelo":"Y5/2019","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":17,"foto":""},
+{"marca":"HUAWEI","modelo":"Y6P","colores":["NEGRO","TRANSPARENTE"],"unidades":25,"foto":""},
+{"marca":"HUAWEI","modelo":"Y6/2017","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":16,"foto":""},
+{"marca":"HUAWEI","modelo":"Y7P","colores":["NEGRO","TRANSPARENTE"],"unidades":22,"foto":""},
+{"marca":"HUAWEI","modelo":"Y8P","colores":["NEGRO","TRANSPARENTE"],"unidades":14,"foto":""},
+{"marca":"HUAWEI","modelo":"P40 LITE E","colores":["NEGRO","TRANSPARENTE"],"unidades":18,"foto":""},
+{"marca":"HUAWEI","modelo":"Y5P","colores":["NEGRO","TRANSPARENTE"],"unidades":15,"foto":""},
+{"marca":"HUAWEI","modelo":"Y6/2020","colores":["NEGRO","TRANSPARENTE"],"unidades":16,"foto":""},
+{"marca":"HUAWEI","modelo":"Y7/2020","colores":["NEGRO","TRANSPARENTE"],"unidades":18,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART/2019","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":14,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART/2017","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":7,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART PLUS","colores":["ROSA","AMARILLO","AZUL","NEGRO"],"unidades":11,"foto":""},
+{"marca":"HUAWEI","modelo":"P SMART 2021","colores":["NEGRO","TRANSPARENTE"],"unidades":18,"foto":""},
+
+{"marca":"REDMI","modelo":"NOTE 8","colores":["NEGRO","TRANSPARENTE"],"unidades":11,"foto":""},
+{"marca":"REDMI","modelo":"NOTE 9","colores":["NEGRO","TRANSPARENTE"],"unidades":15,"foto":""},
+{"marca":"REDMI","modelo":"NOTE 10","colores":["NEGRO","TRANSPARENTE"],"unidades":10,"foto":""},
+{"marca":"REDMI","modelo":"NOTE 10 PRO","colores":["NEGRO","TRANSPARENTE"],"unidades":8,"foto":""},
+{"marca":"REDMI","modelo":"9A","colores":["NEGRO","TRANSPARENTE"],"unidades":14,"foto":""},
+{"marca":"REDMI","modelo":"9C","colores":["NEGRO","TRANSPARENTE"],"unidades":12,"foto":""},
+{"marca":"REDMI","modelo":"9","colores":["NEGRO","TRANSPARENTE"],"unidades":10,"foto":""},
+
+{"marca":"SAMSUNG","modelo":"A10","colores":["NEGRO","TRANSPARENTE"],"unidades":9,"foto":""},
+{"marca":"SAMSUNG","modelo":"A12","colores":["NEGRO","TRANSPARENTE"],"unidades":12,"foto":""},
+{"marca":"SAMSUNG","modelo":"A13","colores":["NEGRO","TRANSPARENTE"],"unidades":8,"foto":""},
+{"marca":"SAMSUNG","modelo":"A20","colores":["NEGRO","TRANSPARENTE"],"unidades":7,"foto":""},
+{"marca":"SAMSUNG","modelo":"A21","colores":["NEGRO","TRANSPARENTE"],"unidades":6,"foto":""},
+{"marca":"SAMSUNG","modelo":"A22","colores":["NEGRO","TRANSPARENTE"],"unidades":9,"foto":""},
+{"marca":"SAMSUNG","modelo":"A23","colores":["NEGRO","TRANSPARENTE"],"unidades":7,"foto":""},
+{"marca":"SAMSUNG","modelo":"A32","colores":["NEGRO","TRANSPARENTE"],"unidades":6,"foto":""},
+
+{"marca":"IPHONE","modelo":"11","colores":["NEGRO","TRANSPARENTE"],"unidades":8,"foto":""},
+{"marca":"IPHONE","modelo":"12","colores":["NEGRO","TRANSPARENTE"],"unidades":6,"foto":""},
+
+{"marca":"VIVO","modelo":"Y20","colores":["NEGRO","TRANSPARENTE"],"unidades":7,"foto":""},
+{"marca":"REALME","modelo":"C11","colores":["NEGRO","TRANSPARENTE"],"unidades":6,"foto":""},
+{"marca":"ZTE","modelo":"BLADE A72","colores":["NEGRO","TRANSPARENTE"],"unidades":6,"foto":""}
+];
+
+const KEY_STOCK = "rps_fundas_stock_v3";
+const $ = (id)=>document.getElementById(id);
+const esc = (s)=>String(s ?? "")
+.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+.replaceAll('"',"&quot;").replaceAll("'","&#039;");
+function norm(s){ return String(s ?? "").trim().toLowerCase(); }
+function uniq(arr){ return Array.from(new Set(arr)); }
+function clampInt(n){ n = parseInt(n,10); return Number.isFinite(n) ? Math.max(0,n) : 0; }
+function dotClass(u){
+if(u <= 0) return "dot bad";
+if(u === 1) return "dot bad";
+if(u <= 5) return "dot low";
+return "dot";
+}
+
+let STOCK = loadStock();
+let ACTIVE_BRAND = "";
+
+function loadStock(){
+try{
+const raw = localStorage.getItem(KEY_STOCK);
+if(!raw) return structuredClone(EMBEDDED_STOCK);
+const data = JSON.parse(raw);
+if(!Array.isArray(data)) return structuredClone(EMBEDDED_STOCK);
+return data.map(x=>({
+marca:String(x.marca||"").trim(),
+modelo:String(x.modelo||"").trim(),
+colores:Array.isArray(x.colores)? x.colores.map(c=>String(c).trim()).filter(Boolean) : [],
+unidades: clampInt(x.unidades),
+foto: String(x.foto||"")
+})).filter(x=>x.marca || x.modelo);
+}catch{
+return structuredClone(EMBEDDED_STOCK);
+}
+}
+function brandsFromStock(){
+return uniq(STOCK.map(x=>x.marca).filter(Boolean)).sort((a,b)=>a.localeCompare(b));
+}
+function colorsFromStock(){
+const all = [];
+for(const it of STOCK){
+for(const c of (it.colores||[])) all.push(c);
+}
+return uniq(all.filter(Boolean)).sort((a,b)=>a.localeCompare(b));
+}
+
+function renderBrandRow(){
+const row = $("brandRow");
+row.innerHTML = "";
+
+const all = document.createElement("div");
+all.className = "brandChip" + (!ACTIVE_BRAND ? " active":"");
+all.innerHTML = `<span class="bIcon" aria-hidden="true">★</span> TODAS`;
+all.addEventListener("click", ()=>{
+ACTIVE_BRAND = "";
+$("activeBrandPill").textContent = "Marca: Todas";
+renderBrandRow();
+applyFilters();
+});
+row.appendChild(all);
+
+const brands = brandsFromStock();
+for(const b of brands){
+const logoUrl = BRAND_LOGOS[b.toUpperCase()] || "";
+const chip = document.createElement("div");
+chip.className = "brandChip" + (norm(ACTIVE_BRAND)===norm(b) ? " active":"");
+chip.innerHTML = `
+<span class="bIcon" aria-hidden="true">
+${logoUrl ? `<img src="${logoUrl}" alt="${esc(b)} logo" loading="lazy" />` : `<span>${esc(b).slice(0,1)}</span>`}
+</span>
+${esc(b)}
+`;
+chip.addEventListener("click", ()=>{
+ACTIVE_BRAND = b;
+$("activeBrandPill").textContent = "Marca: " + b;
+renderBrandRow();
+applyFilters();
+});
+row.appendChild(chip);
+}
+}
+
+function renderColorFilter(){
+const sel = $("colorFilter");
+const colors = colorsFromStock();
+sel.innerHTML = `<option value="">Todos los colores</option>` + colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+}
+
+function renderKPIs(){
+const totalModelos = STOCK.length;
+const conStock = STOCK.filter(x=>x.unidades>0).length;
+const unidades = STOCK.reduce((a,x)=>a + clampInt(x.unidades), 0);
+$("kpis").textContent = `Modelos: ${totalModelos} · Con stock: ${conStock} · Unidades: ${unidades}`;
+}
+
+function renderNotifs(){
+const list = $("notifList");
+list.innerHTML = "";
+const low = STOCK.filter(x=>x.unidades === 1);
+const zero = STOCK.filter(x=>x.unidades === 0);
+
+if(!low.length && !zero.length){
+list.innerHTML = `<div class="empty">✅ Sin alertas. No hay modelos en stock = 1 o stock = 0.</div>`;
+return;
+}
+
+for(const it of low.slice(0,12)){
+const div = document.createElement("div");
+div.className = "note";
+div.innerHTML = `
+<span class="tag warn">STOCK = 1</span>
+<div>
+<b>${esc(it.marca)} · ${esc(it.modelo)}</b>
+<div class="muted" style="margin-top:4px">Colores: ${esc((it.colores||[]).join(", ") || "—")}</div>
+</div>
+`;
+list.appendChild(div);
+}
+
+for(const it of zero.slice(0,8)){
+const div = document.createElement("div");
+div.className = "note";
+div.innerHTML = `
+<span class="tag bad">SIN STOCK</span>
+<div>
+<b>${esc(it.marca)} · ${esc(it.modelo)}</b>
+<div class="muted" style="margin-top:4px">Colores: ${esc((it.colores||[]).join(", ") || "—")}</div>
+</div>
+`;
+list.appendChild(div);
+}
+}
+
+function renderTable(data){
+const tb = $("tbody");
+tb.innerHTML = "";
+$("empty").style.display = data.length ? "none" : "block";
+
+for(const it of data){
+const colorsText = (it.colores||[]).join(", ");
+const img = it.foto
+? `<img src="${esc(it.foto)}" alt="foto" style="width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid var(--line)" />`
+: `<span class="pill">Sin foto</span>`;
+
+const tr = document.createElement("tr");
+tr.innerHTML = `
+<td><b>${esc(it.marca)}</b></td>
+<td>${esc(it.modelo)}</td>
+<td class="muted">${esc(colorsText || "—")}</td>
+<td><span class="stock"><span class="${dotClass(it.unidades)}"></span>${it.unidades}</span></td>
+<td>${img}</td>
+`;
+tb.appendChild(tr);
+}
+}
+
+function applyFilters(){
+const q = norm($("q").value);
+const only = $("onlyStock").checked;
+const color = norm($("colorFilter").value);
+
+let data = STOCK.slice();
+
+if(ACTIVE_BRAND){
+data = data.filter(x => norm(x.marca) === norm(ACTIVE_BRAND));
+}
+if(q){
+data = data.filter(x => norm(x.modelo).includes(q));
+}
+if(color){
+data = data.filter(x => (x.colores||[]).some(c => norm(c) === color));
+}
+if(only){
+data = data.filter(x => x.unidades > 0);
+}
+
+data.sort((a,b)=> a.marca.localeCompare(b.marca) || a.modelo.localeCompare(b.modelo));
+renderTable(data);
+renderKPIs();
+renderNotifs();
+}
+
+/* ✅ ACTUALIZADO: Mensaje WhatsApp incluye Nombre/Apellidos/Teléfono */
+function sendRequest(){
+const nombre = $("reqNombre").value.trim();
+const apellidos = $("reqApellidos").value.trim();
+const tel = $("reqTelefono").value.trim();
+const model = $("reqModel").value.trim();
+const msg = $("reqMsg").value.trim();
+
+const lines = [
+"Solicitud de funda bajo encargo",
+`- Nombre: ${nombre || "—"}`,
+`- Apellidos: ${apellidos || "—"}`,
+`- Teléfono: ${tel || "—"}`,
+`- Modelo: ${model || "—"}`,
+`- Detalles: ${msg || "—"}`
+];
+
+const text = encodeURIComponent(lines.join("\n"));
+const url = `https://api.whatsapp.com/send/?phone=34622711605&text=${text}`;
+window.open(url, "_blank", "noopener");
+}
+
+/* Eventos */
+$("btnSearch").addEventListener("click", applyFilters);
+$("btnClear").addEventListener("click", ()=>{
+$("q").value = "";
+$("colorFilter").value = "";
+ACTIVE_BRAND = "";
+$("activeBrandPill").textContent = "Marca: Todas";
+$("onlyStock").checked = true;
+renderBrandRow();
+applyFilters();
+});
+$("q").addEventListener("keydown",(e)=>{ if(e.key==="Enter") applyFilters(); });
+$("colorFilter").addEventListener("change", applyFilters);
+$("onlyStock").addEventListener("change", applyFilters);
+$("btnRefresh").addEventListener("click", ()=>{ STOCK = loadStock(); applyFilters(); });
+$("btnReqSend").addEventListener("click", sendRequest);
+
+$("btnAdmin").addEventListener("click", ()=>{
+alert("El panel admin completo lo integro en tu versión final si me confirmas que quieres mantener Excel/usuarios/stock real en el mismo HTML.");
+});
+
+/* Init */
+(function init(){
+$("year").textContent = new Date().getFullYear();
+renderBrandRow();
+renderColorFilter();
+applyFilters();
+})();
+</script>
+</body>
+</html>
